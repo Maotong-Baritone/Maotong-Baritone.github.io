@@ -2,17 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- 补充的移动端视口标签，确保移动端适配生效 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Maotong Yu | Home</title>
   
-  <!-- 预连接 Google Fonts 以加速字体加载，消除字体闪烁 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
   
   <style>
-    /* 全局盒模型优化 */
     *, *::before, *::after {
       box-sizing: border-box;
     }
@@ -22,10 +19,9 @@
       --deep-bg: #1a1515;
       --card-bg: #faf9f6;
       --text-main: #2c2420;
-      --text-muted: #5a4a42;
+      --text-muted: #4a3c36; /* 稍微加深了一点以提升对比度和可读性 */
     }
 
-    /* 语言切换控制 */
     .zh { display: none; }
     body.lang-zh .zh { display: inline; }
     body.lang-zh .en { display: none; }
@@ -39,86 +35,84 @@
     body {
       margin: 0;
       font-family: 'Lato', sans-serif;
-      background: radial-gradient(circle at top center, #3e2b26 0%, #1a1515 80%);
+      background: radial-gradient(circle at top center, #3e2b26 0%, #1a1515 100%);
       color: var(--text-main);
       line-height: 1.8;
       min-height: 100vh;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* =========================================
-       方案核心：分别定义电脑和手机的 Hero 图片样式
-       ========================================= */
-
-    /* --- 1. 手机端横幅 (已优化高度) --- */
+    /* ===== 手机端 Hero ===== */
     .mobile-hero-banner {
       display: block; 
       width: 100%;
-      height: 45vh; 
+      height: 40vh; /* 稍微调低高度，为下方内容留出空间 */
       object-fit: cover;
       object-position: 50% 20%; 
-      filter: saturate(0.8) contrast(1.1);
-      opacity: 0.7;
-      margin-top: -1rem; 
-      padding-bottom: 2rem; 
-      mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+      filter: saturate(0.85) contrast(1.1);
+      opacity: 0.75;
+      mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
     }
 
-    /* --- 2. 电脑端侧边固定图 (默认隐藏) --- */
+    /* ===== 电脑端 Hero ===== */
     .side-hero-desktop {
       display: none; 
       position: fixed;
       top: 0;
       bottom: 0;
-      width: 40vw;
+      width: 45vw; /* 稍微加宽一点 */
       z-index: -1;
       background-size: cover;
       background-position: top center;
       background-repeat: no-repeat;
-      filter: saturate(0.8) contrast(1.1);
+      filter: saturate(0.85) contrast(1.1);
     }
 
     .hero-left {
       left: 0;
       background-image: url('image/photo_left.jpg'); 
-      -webkit-mask-image: linear-gradient(to right, black 20%, transparent 100%);
-      mask-image: linear-gradient(to right, black 20%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, black 30%, transparent 100%);
+      mask-image: linear-gradient(to right, black 30%, transparent 100%);
       opacity: 0; 
       animation: heroEnterLeft 2s ease-out forwards;
     }
 
     @keyframes heroEnterLeft {
-      0% { opacity: 0; transform: translateX(-80px); }
-      100% { opacity: 0.6; transform: translateX(0); }
+      0% { opacity: 0; transform: translateX(-50px); }
+      100% { opacity: 0.8; transform: translateX(0); }
     }
 
-    /* ===== 导航栏 ===== */
+    /* ===== 导航栏 (优化为 Flex 布局) ===== */
     nav {
-      background-color: rgba(26, 21, 21, 0.95);
-      padding: 1.2rem;
-      text-align: center;
+      background-color: rgba(26, 21, 21, 0.85);
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap; /* 允许在极小屏幕上折行 */
+      gap: 1.5rem; /* 使用 gap 代替 margin，间距更均匀 */
       position: sticky;
       top: 0;
       z-index: 100;
-      border-bottom: 1px solid rgba(197, 160, 89, 0.3);
-      backdrop-filter: blur(5px);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
+    
     nav a {
       color: #e0d0b0;
       text-decoration: none;
-      margin: 0 1.5rem;
       font-family: 'Playfair Display', serif;
       font-weight: 400;
       letter-spacing: 1px;
       transition: all 0.3s ease;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       position: relative;
     }
-    nav a:hover, nav a:focus {
-      color: var(--primary-gold);
-      outline: none;
-    }
+    
+    nav a:hover, nav a:focus { color: var(--primary-gold); outline: none; }
     nav a::after {
       content: '';
       position: absolute;
@@ -128,18 +122,14 @@
       left: 50%;
       background-color: var(--primary-gold);
       transition: all 0.3s ease;
+      transform: translateX(-50%);
     }
-    nav a:hover::after, nav a:focus::after {
-      width: 100%;
-      left: 0;
-    }
+    nav a:hover::after, nav a:focus::after { width: 100%; }
 
     /* ===== Header ===== */
     header {
       text-align: center;
-      overflow: hidden; 
-      padding: 0 1rem 3rem 1rem; 
-      animation: fadeIn 1s ease-out;
+      padding: 0 1.5rem 2rem 1.5rem; 
       color: #fff;
       position: relative;
       z-index: 1;
@@ -147,127 +137,129 @@
       margin: 0 auto; 
     }
 
-    /* 头像样式 */
     header img.avatar {
-      width: 230px; 
-      height: 230px;
+      width: 160px; /* 移动端缩小尺寸 */
+      height: 160px;
       object-fit: cover;
       object-position: 50% 25%;
       border-radius: 50%;
       border: 3px solid var(--primary-gold);
-      outline: 4px solid rgba(197, 160, 89, 0.3);
+      outline: 4px solid rgba(197, 160, 89, 0.2);
       outline-offset: 4px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+      margin-top: -80px; /* 适配较小的头像 */
       margin-bottom: 1.5rem;
-      margin-top: -120px; 
       position: relative;
       z-index: 2; 
-      animation: fadeIn 1.2s ease-out;
+      animation: fadeInAvatar 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
       transition: transform 0.5s ease;
     }
-    header img.avatar:hover {
-      transform: scale(1.02);
-    }
+    header img.avatar:hover { transform: scale(1.03); }
 
     h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 3.5rem;
-      margin: 0.5rem 0;
+      font-size: clamp(2.5rem, 8vw, 3.8rem); /* 响应式字体：随屏幕大小自动缩放 */
+      margin: 0.5rem 0 0 0;
       color: #faf9f6;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      text-shadow: 0 4px 12px rgba(0,0,0,0.5);
       letter-spacing: 2px;
-      position: relative; z-index: 2;
+      line-height: 1.1;
     }
     
     header p {
       font-family: 'Playfair Display', serif;
       font-style: italic;
-      font-size: 1.5rem;
+      font-size: clamp(1.2rem, 4vw, 1.6rem);
       color: var(--primary-gold);
-      margin-top: 0;
-      position: relative; z-index: 2;
+      margin-top: 0.5rem;
+      letter-spacing: 1px;
     }
 
-    /* =========================================
-       关键媒体查询：电脑端的切换逻辑 (统一为 1024px)
-       ========================================= */
+    /* ===== 媒体查询 (平板与电脑端) ===== */
+    @media (min-width: 768px) {
+      nav { gap: 2.5rem; }
+    }
+
     @media (min-width: 1024px) {
       .side-hero-desktop { display: block; }
       .mobile-hero-banner { display: none; }
-      header img.avatar { margin-top: 4rem; }
-      header { padding-top: 0; overflow: visible; }
+      header { padding-top: 5rem; }
+      header img.avatar { 
+        width: 230px; 
+        height: 230px; 
+        margin-top: 0; 
+      }
     }
 
     /* ===== Section ===== */
     section {
-      padding: 3rem;
+      padding: 3.5rem;
       max-width: 900px;
-      margin: auto;
+      margin: 2rem auto;
       background-color: var(--card-bg);
-      border-radius: 4px;
-      margin-top: 2rem;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
-      animation: slideUp 1s ease-out;
+      border-radius: 6px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25); /* 更柔和、更大气的阴影 */
       position: relative;
-      border: 1px solid #e0e0e0;
       z-index: 1;
     }
     
     section::before {
       content: "";
       position: absolute;
-      top: 6px; left: 6px; right: 6px; bottom: 6px;
-      border: 1px solid rgba(197, 160, 89, 0.2);
+      top: 8px; left: 8px; right: 8px; bottom: 8px;
+      border: 1px solid rgba(197, 160, 89, 0.15);
+      border-radius: 4px;
       pointer-events: none;
     }
 
     h2 {
       font-family: 'Playfair Display', serif;
       color: #1a1515;
-      font-size: 2.2rem;
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
       text-align: center;
+      margin-top: 0;
       margin-bottom: 2rem;
-      position: relative;
     }
     h2::after {
       content: "♦";
       display: block;
-      font-size: 1rem;
+      font-size: 1.2rem;
       color: var(--primary-gold);
-      margin-top: 10px;
+      margin-top: 8px;
       line-height: 0.5;
     }
     h2::before {
        content: "";
        display: block;
-       width: 60px;
-       height: 1px;
-       background: var(--primary-gold);
-       margin: 0 auto 10px auto;
+       width: 80px;
+       height: 2px;
+       background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+       margin: 0 auto 12px auto;
     }
 
     h3 {
       font-family: 'Playfair Display', serif;
       color: var(--text-main);
       font-size: 1.6rem;
-      margin-top: 2.5rem;
+      margin-top: 3rem;
       margin-bottom: 0.5rem;
-      border-bottom: 1px solid rgba(197, 160, 89, 0.2);
-      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+      padding-bottom: 0.8rem;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     h3::before {
       content: "";
       display: inline-block;
       width: 4px;
-      height: 24px;
+      height: 20px;
       background: var(--primary-gold);
+      border-radius: 2px;
     }
 
-    .photo-credit {
+    .photo-credit, .grant-credit {
       font-size: 0.85rem;
       color: var(--text-muted);
       margin-top: -0.5rem;
@@ -280,28 +272,39 @@
       color: var(--text-muted);
       font-size: 1.05rem;
       text-align: justify;
+      margin-bottom: 1.5rem;
     }
 
-    /* 艺术哲学高亮样式 */
     .philosophy-quote {
       font-family: 'Playfair Display', serif;
       font-style: italic;
-      font-size: 1.25rem;
-      color: #6b2c2c;
+      font-size: 1.3rem;
+      color: #5a2626; /* 稍微调暗了一点红色 */
       border-left: 3px solid var(--primary-gold);
-      padding-left: 1.5rem;
+      background: linear-gradient(90deg, rgba(197, 160, 89, 0.05) 0%, transparent 100%);
+      padding: 1.5rem;
       margin: 2.5rem 0;
-      line-height: 1.6;
-      position: relative;
+      border-radius: 0 6px 6px 0;
     }
     
     em {
-      color: #6b2c2c;
+      color: #5a2626;
       font-family: 'Playfair Display', serif;
       font-weight: 600;
     }
 
-    /* ===== Table & Card Optimization ===== */
+    /* ===== 移动端 Section 适配 ===== */
+    @media (max-width: 600px) {
+      section { 
+        padding: 2rem 1.2rem; 
+        margin: 1rem; /* 保证卡片两边有空隙 */
+        border-radius: 8px;
+      }
+      section p { text-align: left; } /* 移动端两端对齐容易出现大空格 */
+      .philosophy-quote { padding: 1rem; font-size: 1.15rem; }
+    }
+
+    /* ===== Table ===== */
     table {
       width: 100%;
       border-collapse: separate;
@@ -315,62 +318,104 @@
       font-size: 0.9rem;
       color: var(--text-muted);
       padding: 1rem;
-      border-bottom: 1px solid var(--primary-gold);
+      border-bottom: 2px solid rgba(197, 160, 89, 0.3);
     }
     td {
       padding: 1.2rem 1rem;
       background-color: #fff;
-      border-top: 1px solid #f0f0f0;
-      border-bottom: 1px solid #f0f0f0;
+      border-top: 1px solid transparent;
+      border-bottom: 1px solid transparent;
       color: var(--text-muted);
+      transition: background-color 0.3s ease;
     }
+    tr:hover td { background-color: rgba(197, 160, 89, 0.03); }
+    
     td:first-child {
-      font-weight: bold;
-      color: #333;
+      font-weight: 600;
+      color: var(--text-main);
       font-family: 'Playfair Display', serif;
     }
 
+    /* 移动端表格卡片化 */
     @media (max-width: 768px) {
       table, thead, tbody, th, td, tr { display: block; }
       thead tr { position: absolute; top: -9999px; left: -9999px; }
-      tr { margin-bottom: 1.5rem; border: 1px solid #eee; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-      td { border: none; padding-left: 50%; position: relative; text-align: right; min-height: 1.5rem; border-bottom: 1px solid #f9f9f9; }
-      td:last-child { border-bottom: none; text-align: center; padding: 1rem; }
-      td:before { position: absolute; left: 1rem; width: 45%; padding-right: 10px; white-space: nowrap; text-align: left; font-weight: bold; color: var(--primary-gold); content: attr(data-label); font-family: 'Playfair Display', serif; text-transform: uppercase; font-size: 0.8rem; }
+      tr { 
+        margin-bottom: 1.5rem; 
+        background: #fff;
+        border: 1px solid rgba(0,0,0,0.05); 
+        border-radius: 8px; 
+        box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        padding: 0.5rem 0;
+      }
+      td { 
+        border: none; 
+        padding: 0.8rem 1.2rem 0.8rem 45%; 
+        position: relative; 
+        text-align: right; 
+        min-height: 2.5rem; 
+      }
+      td:not(:last-child) { border-bottom: 1px solid rgba(0,0,0,0.04); }
+      td:last-child { text-align: center; padding: 1.2rem; }
+      
+      td:before { 
+        position: absolute; 
+        left: 1.2rem; 
+        width: 40%; 
+        padding-right: 10px; 
+        white-space: nowrap; 
+        text-align: left; 
+        font-weight: bold; 
+        color: var(--primary-gold); 
+        content: attr(data-label); 
+        font-family: 'Playfair Display', serif; 
+        text-transform: uppercase; 
+        font-size: 0.85rem; 
+        top: 50%;
+        transform: translateY(-50%);
+      }
     }
 
     a.button-link {
-      padding: 0.5rem 1.2rem;
+      padding: 0.6rem 1.5rem;
       background-color: transparent;
       color: var(--text-main);
       text-decoration: none;
       border: 1px solid var(--text-main);
-      border-radius: 2px;
+      border-radius: 4px;
       transition: all 0.3s ease;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 1px;
+      font-weight: 600;
+      display: inline-block;
     }
     a.button-link:hover {
       background-color: var(--text-main);
       color: #fff;
       border-color: var(--text-main);
     }
+    a {
+      color: var(--primary-gold);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover { color: #a38243; }
 
     /* ===== Gallery Optimization ===== */
     .scroll-gallery {
       display: flex;
       overflow-x: auto;
-      gap: 1.5rem;
-      padding: 1rem 0 2.5rem 0;
+      gap: 1.2rem;
+      padding: 1rem 0 2rem 0;
       scroll-behavior: smooth;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
-      /* Firefox 滚动条兼容 */
       scrollbar-width: thin; 
-      scrollbar-color: var(--primary-gold) transparent;
+      scrollbar-color: var(--primary-gold) rgba(197, 160, 89, 0.1);
     }
     .scroll-gallery::-webkit-scrollbar { height: 6px; }
+    .scroll-gallery::-webkit-scrollbar-track { background: rgba(197, 160, 89, 0.1); border-radius: 3px; }
     .scroll-gallery::-webkit-scrollbar-thumb { background-color: var(--primary-gold); border-radius: 3px; }
     
     .scroll-gallery img {
@@ -378,41 +423,41 @@
       width: 380px;
       height: 260px;
       object-fit: cover;
-      border: 4px solid #fff;
-      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
-      transition: all 0.4s ease;
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.4s ease, filter 0.4s ease;
       scroll-snap-align: center; 
-      image-rendering: -webkit-optimize-contrast; 
+      background: #eee; /* 图片加载前的占位底色 */
     }
 
     .scroll-gallery img:hover {
-      transform: scale(1.03);
+      transform: scale(1.02);
       filter: saturate(1.1); 
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
     }
 
     @media (max-width: 600px) {
-      section { padding: 2rem 1.5rem; }
-      .scroll-gallery img { width: 85vw; height: 220px; }
+      .scroll-gallery img { 
+        width: 80vw; 
+        height: 220px; 
+      }
     }
 
     /* ===== Footer ===== */
     footer {
       text-align: center;
-      padding: 3rem 1rem;
+      padding: 3rem 1rem 4rem 1rem;
       font-size: 0.9em;
       background-color: transparent;
-      color: rgba(255, 255, 255, 0.6);
-      margin-top: 3rem;
-      border-top: 1px solid rgba(197, 160, 89, 0.2);
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 2rem;
+      border-top: 1px solid rgba(197, 160, 89, 0.15);
+      letter-spacing: 1px;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes fadeInAvatar {
+      from { opacity: 0; transform: scale(0.9) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
   </style>
 </head>
@@ -425,12 +470,10 @@
     <a href="media.html"><span class="en">Media</span><span class="zh">媒体</span></a>
     <a href="resume.html"><span class="en">Résumé</span><span class="zh">简历</span></a>
     <a href="contact.html"><span class="en">Contact</span><span class="zh">联系</span></a>
-    <!-- 添加了无障碍角色和 tab 键索引 -->
     <a id="lang-switch" role="button" tabindex="0">中文</a>
   </nav>
 
   <header>
-    <!-- 优化了首图及头像的 alt 文本，保留原生加载 (由于在首屏) -->
     <img src="image/photo_left.jpg" alt="Maotong Yu performing on stage" class="mobile-hero-banner">
     <img src="profile_photo.jpg" alt="Portrait of Baritone Maotong Yu" class="avatar">
     <h1><span class="en">Maotong Yu</span><span class="zh">于茂同</span></h1>
@@ -459,7 +502,6 @@
       <span class="zh">在声乐表演之外，于茂同是一位活跃于音乐学研究与数字前沿领域的多栖艺术家。在参与北美音乐图书馆协会山地-平原分会（MPMLA）学术交流的同时，他还开发了互动游戏 <a href="https://maotong-baritone.itch.io/sonarium-eternum" target="_blank" rel="noopener noreferrer"><em>Sonarium Eternum</em></a>，并维护着一个<a href="https://maotong.me/maotongmusic/" target="_blank" rel="noopener noreferrer">免费在线乐谱库</a>，致力于推动中国古典音乐的传播与普及。</span>
     </p>
 
-    <!-- 新增的赞助鸣谢段落 -->
     <p>
       <span class="en">His recent artistic endeavors and professional development are generously supported by a grant from The Allied Arts.</span>
       <span class="zh">他近期的艺术发展及演出项目得到了 The Allied Arts 的慷慨赞助与支持。</span>
@@ -497,7 +539,6 @@
   <section>
     <h2><span class="en">Photo Gallery</span><span class="zh">照片墙</span></h2>
     
-    <!-- 增加了 loading="lazy" 以及更具体的 Alt Text -->
     <h3><span class="en">Don Giovanni</span><span class="zh">歌剧《唐璜》</span></h3>
     <p class="photo-credit">
       <span class="en">Photo credit: Kurt Vinion | kurtvinion.com</span>
