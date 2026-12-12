@@ -357,6 +357,7 @@
       }
       td:not(:last-child) { border-bottom: 1px solid rgba(0,0,0,0.04); }
       td:last-child { text-align: center; padding: 1.2rem; }
+      td:last-child:before { display: none; }
       
       td:before { 
         position: absolute; 
@@ -374,6 +375,13 @@
         top: 50%;
         transform: translateY(-50%);
       }
+    }
+
+    .detail-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
     }
 
     a.button-link {
@@ -520,17 +528,23 @@
         </tr>
       </thead>
       <tbody>
-         <tr>
-          <td data-label="Date"><span class="en">TBD</span><span class="zh">待定</span></td>
-          <td data-label="Event"><span class="en">Il Viaggio a Reims - Lord Sidney</span><span class="zh">兰斯之旅 - 西德尼爵士</span></td>
-          <td data-label="Location"><span class="en">Newman Center, Lamont Opera Theatre</span><span class="zh">纽曼中心，拉蒙特歌剧院</span></td>
-          <td data-label="Details" style="text-align:center;"><span class="en">Coming soon</span><span class="zh">即将公布</span></td>
+        <tr>
+          <td data-label="Date"><span class="en">Thu, Apr 22, 2027</span><span class="zh">2027年4月22日（周四）</span><br><span style="font-size:0.85em; font-weight:normal;">7:30 PM MDT</span></td>
+          <td data-label="Event"><span class="en">Massenet's <em>Cendrillon</em> - Pandolfe</span><span class="zh">马斯奈《灰姑娘》- 潘多尔夫</span></td>
+          <td data-label="Location"><span class="en">Gates Concert Hall, Newman Center, Denver</span><span class="zh">丹佛纽曼中心盖茨音乐厅</span></td>
+          <td data-label="Details" style="text-align:center;"><div class="detail-links">
+            <a class="button-link" href="https://calendar.du.edu/lamont/event/22010-lamont-opera-theatre-presents-massenets-cendrillon" target="_blank" rel="noopener noreferrer"><span class="en">Event Info</span><span class="zh">活动详情</span></a>
+            <a class="button-link" href="https://www.youtube.com/live/q4kqJRnORvg" target="_blank" rel="noopener noreferrer"><span class="en">Livestream</span><span class="zh">直播</span></a>
+          </div></td>
         </tr>
-         <tr>
-          <td data-label="Date"><span class="en">TBD</span><span class="zh">待定</span></td>
-          <td data-label="Event"><span class="en">Macbeth - Opera Colorado Chorus</span><span class="zh">麦克白 - Opera Colorado 合唱</span></td>
-          <td data-label="Location"><span class="en">Ellie Caulkins Opera House</span><span class="zh">Ellie Caulkins Opera House</span></td>
-          <td data-label="Details" style="text-align:center;"><span class="en">Coming soon</span><span class="zh">即将公布</span></td>
+        <tr>
+          <td data-label="Date"><span class="en">Sat, Apr 24, 2027</span><span class="zh">2027年4月24日（周六）</span><br><span style="font-size:0.85em; font-weight:normal;">7:30 PM MDT</span></td>
+          <td data-label="Event"><span class="en">Massenet's <em>Cendrillon</em> - Pandolfe</span><span class="zh">马斯奈《灰姑娘》- 潘多尔夫</span></td>
+          <td data-label="Location"><span class="en">Gates Concert Hall, Newman Center, Denver</span><span class="zh">丹佛纽曼中心盖茨音乐厅</span></td>
+          <td data-label="Details" style="text-align:center;"><div class="detail-links">
+            <a class="button-link" href="https://calendar.du.edu/lamont/event/22008-lamont-opera-theatre-presents-massenets-cendrillon" target="_blank" rel="noopener noreferrer"><span class="en">Event Info</span><span class="zh">活动详情</span></a>
+            <a class="button-link" href="https://www.youtube.com/live/Za0TkkQVkdk" target="_blank" rel="noopener noreferrer"><span class="en">Livestream</span><span class="zh">直播</span></a>
+          </div></td>
         </tr>
       </tbody>
     </table>
